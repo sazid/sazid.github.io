@@ -13,7 +13,7 @@ something that was built.
 
 | What | Limit |
 |---|---|
-| JavaScript | None |
+| JavaScript | Home page only, for the zoom: under 10 KB, no library. Everything works without it |
 | Requests to other sites | None on the home page. Project pictures on the Work page load only when opened |
 | Home page size | Under 200 KB with all pictures |
 | Fonts | One 34 KB file for text. JetBrains Mono loads only where there is code |
@@ -30,7 +30,8 @@ that a data file already has.
 
 | File | Holds | Used by |
 |---|---|---|
-| `_data/home.yml` | Tagline, drawing, layers, which products to show | Home, `profile.json` |
+| `_data/home.yml` | Tagline and which products to show | Home, `profile.json`, `llms.txt` |
+| `_data/map.yml` | The layer map: 10 layers and their topics | Home, `map.html`, `profile.json`, `llms.txt` |
 | `_data/products.yml` | Product names, links, pictures | Home, Work, `profile.json` |
 | `_data/projects.yml` | All projects, newest first | Work, `profile.json` |
 | `_data/resume.yml` | CV | CV, `profile.json` |
@@ -39,7 +40,22 @@ that a data file already has.
 A project with "2026" in `period` is shown in full on the Work page. The others
 show a summary, and the rest opens with "More".
 
+## Zoom
+
+A click on the drawing opens a layer, and a click in a layer opens a topic. The
+part of the address after `#` is the only state, for example `/#memory-notes`.
+So a link, Back, reload and a script all do the same thing.
+
+- `assets/js/layer-map-state.js` decides which view is open and which way the zoom
+  goes. It does not touch the page. `node --test tests/*.test.mjs` checks every
+  view and every move between two views.
+- `assets/js/layer-map.js` shows the view and starts the browser's view transition.
+- There is no motion if the browser is old or the person asks for less motion.
+- Without JavaScript each box is a link to the same topic on `/map.html`.
+
 ## For AI agents
+
+`/llms.txt` and `/map.html` have the full text of the map with nothing hidden.
 
 `/profile.json` has the same facts as the pages and is built from the same files.
 Every page links to it in the footer and with `<link rel="alternate">`. If a field

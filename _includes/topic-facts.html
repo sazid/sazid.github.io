@@ -1,0 +1,7 @@
+{%- comment -%} One topic of the layer map. Parameter: topic (an entry in map.yml). {%- endcomment -%}
+<dl class="facts">
+  <dt>Problem</dt><dd>{{ include.topic.problem }}</dd>
+  <dt>What I built</dt><dd>{{ include.topic.built }}</dd>
+  <dt>Method</dt><dd>{{ include.topic.method }}</dd>
+  <dt>Used in</dt><dd>{% for id in include.topic.products %}<a href="{{ site.data.products[id].url }}">{{ site.data.products[id].name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+</dl>

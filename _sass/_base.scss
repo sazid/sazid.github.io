@@ -119,5 +119,5 @@ img { max-width: 100%; height: auto; }
 .skip-link:focus { top: var(--space-2); }
 
 // The skip link targets <main>, which needs tabindex="-1" to accept focus.
-// This is the only permitted use of `outline: none` in the project.
+// Only this and the layer map headings may use `outline: none`: neither is a control.
 main:focus { outline: none; }

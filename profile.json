@@ -6,7 +6,7 @@ sitemap: false
 {%- assign products = site.data.products -%}
 {%- assign resume = site.data.resume -%}
 {
-  "version": 1,
+  "version": 2,
   "about": "Facts about one person, built from the same files as the web pages. Read-only.",
   "url": {{ "/" | absolute_url | jsonify }},
   "updated": {{ site.time | date_to_xmlschema | jsonify }},
@@ -16,10 +16,23 @@ sitemap: false
   "identity": {{ site.data.profile.identity | jsonify }},
   "contact": {{ site.data.profile.contact | jsonify }},
   "layers": [
-    {% for layer in home.layers %}{
+    {% for layer in site.data.map.layers %}{
+      "id": {{ layer.id | jsonify }},
       "name": {{ layer.name | jsonify }},
       "text": {{ layer.text | jsonify }},
-      "products": [{% for id in layer.products %}{ "name": {{ products[id].name | jsonify }}, "url": {{ products[id].url | absolute_url | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}]
+      "url": {{ "/map.html#" | append: layer.id | absolute_url | jsonify }},
+      "topics": [
+        {% for topic in layer.topics %}{% assign key = layer.id | append: "-" | append: topic.id %}{
+          "id": {{ key | jsonify }},
+          "title": {{ topic.title | jsonify }},
+          "problem": {{ topic.problem | jsonify }},
+          "built": {{ topic.built | jsonify }},
+          "method": {{ topic.method | jsonify }},
+          "url": {{ "/map.html#" | append: key | absolute_url | jsonify }},
+          "products": [{% for id in topic.products %}{ "name": {{ products[id].name | jsonify }}, "url": {{ products[id].url | absolute_url | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}]
+        }{% unless forloop.last %},
+        {% endunless %}{% endfor %}
+      ]
     }{% unless forloop.last %},
     {% endunless %}{% endfor %}
   ],

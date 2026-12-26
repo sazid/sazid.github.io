@@ -12,34 +12,21 @@ layout: default
     {% include contact-links.html %}
   </div>
 
-  <div class="map" role="group" aria-label="The layers around an AI model">
-    {% for ring in home.map.rings %}
-    <div class="ring ring-{{ forloop.index }}">
-      <p><strong>{{ ring.name }}</strong> <span>{{ ring.note }}</span></p>
-    {% endfor %}
-      <ul class="parts">
-        {% for part in home.map.parts %}
-        <li><strong>{{ part.name }}</strong> <span>{{ part.note }}</span></li>
-        {% endfor %}
-      </ul>
-      <p class="core"><strong>{{ home.map.core }}</strong></p>
-    {% for ring in home.map.rings %}
-    </div>
-    {% endfor %}
-    <p class="base"><strong>{{ home.map.base.name }}</strong> <span>{{ home.map.base.note }}</span></p>
+  <div>
+    {% include layer-map.html %}
+    <p class="map-hint"><span class="needs-js">Choose a box to zoom in. </span><a href="/map.html">Read the full map as text</a></p>
   </div>
 </div>
 
 <section>
   <h2>What I built in each layer</h2>
   <div class="cells">
-    {% for layer in home.layers %}
+    {% for layer in site.data.map.layers %}{% unless layer.id == "model" %}
     <article class="cell">
-      <h3>{{ layer.name }}</h3>
+      <h3><a href="/map.html#{{ layer.id }}">{{ layer.name }}</a></h3>
       <p>{{ layer.text }}</p>
-      <p class="cell-links">{% for id in layer.products %}<a href="{{ products[id].url }}">{{ products[id].name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
     </article>
-    {% endfor %}
+    {% endunless %}{% endfor %}
   </div>
 </section>
 
@@ -62,3 +49,5 @@ layout: default
   <h2>Teaching and talks</h2>
   <p class="prose">{{ home.teaching }}</p>
 </section>
+
+<script type="module" src="/assets/js/layer-map.js"></script>

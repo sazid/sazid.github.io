@@ -1,0 +1,307 @@
+# The layer map: every layer around an AI model, and what I built in it.
+# Used by the home page (zoom), map.html (all text), llms.txt and profile.json.
+#
+# `id` is part of a public web address (/map.html#memory-notes), so never change
+# one after it is published. `products` are keys in products.yml. The order here is
+# the reading order. The drawing in _includes/layer-map.html places layers by `id`.
+# Write only what is already built, not plans.
+layers:
+
+  - id: people
+    name: People
+    note: "Approve risky steps, verify results"
+    text: "Risky actions wait until a person approves them. A test counts as covered only after a person verifies it."
+    topics:
+      - id: approve
+        title: "Approve risky actions"
+        problem: "An agent can delete files or publish something by mistake."
+        built: "Rules allow, block or ask. When the answer is “ask”, the action waits for a person. Gatekeeper keeps a signed record."
+        method: "Human approval, signed audit log"
+        products: [gatekeeper, bitcode]
+      - id: trust-tests
+        title: "Trust AI-written tests"
+        problem: "AI writes tests quickly, but a passing test can still check the wrong thing."
+        built: "A test counts as covered only when it passes reliably and a person has verified it."
+        method: "Human verification"
+        products: [zeuz_test_studio]
+      - id: stay-quiet
+        title: "Stay quiet"
+        problem: "An assistant that sends too many messages gets ignored."
+        built: "The daily check-in looks at open topics. If nothing matters, it ends without a message."
+        method: "Model can choose silence"
+        products: [orvia]
+      - id: untrusted-text
+        title: "Text is not permission"
+        problem: "An email or a file can contain orders for the agent."
+        built: "Text from files, messages and tools is treated as information. It can never approve an action."
+        method: "Prompt injection defense"
+        products: [orvia]
+
+  - id: orchestration
+    name: Orchestration
+    note: "Many agents and tasks"
+    text: "A cloud service runs Claude Code, Codex and OpenCode, with a queue and a separate Git worktree for each job."
+    topics:
+      - id: workspaces
+        title: "Give each job its own space"
+        problem: "Two agents that edit the same folder break each other’s work."
+        built: "A cloud service runs Claude Code, Codex and OpenCode. Each job waits in a queue and gets its own copy of the code."
+        method: "Job queue, Git worktrees"
+        products: [zeuz]
+      - id: helpers
+        title: "Send research to a helper"
+        problem: "Research fills the main agent’s context with details it will not need."
+        built: "A helper agent explores with read-only instructions and a limit of 30 turns. Only its summary comes back."
+        method: "Subagents"
+        products: [bitcode]
+      - id: schedules
+        title: "Run a scheduled task once"
+        problem: "A phone can wake twice for the same reminder."
+        built: "Each run has a key made from the task and its due time. If the last run is still working, the new one is skipped."
+        method: "Idempotency key"
+        products: [orvia]
+      - id: open-topics
+        title: "Remember open topics"
+        problem: "People mention plans, then forget to follow up."
+        built: "Open topics have a status that says who acts next: the person, Orvia, or someone else. Each can have a date to review it."
+        method: "Small state machine with review dates"
+        products: [orvia]
+      - id: shared-tasks
+        title: "Share one task list"
+        problem: "People and agents do not know who is doing what."
+        built: "A shared list where both take work and hand it over."
+        method: "Claim and hand over"
+        products: [workboard]
+
+  - id: harness
+    name: Harness
+    note: "The loop, tools and guards"
+    text: "The harness is the program that runs the model and its tools. I built two from scratch: one for coding, one for Android."
+    topics:
+      - id: loop
+        title: "Run the agent loop"
+        problem: "A model only writes text. Something must run the tools and continue."
+        built: "The loop saves each step before and after it runs, then reads the record again before the next step."
+        method: "Durable agent loop"
+        products: [orvia]
+      - id: guards
+        title: "Check every command"
+        problem: "A rule list cannot know every dangerous command."
+        built: "Fixed rules run first. A second model checks unknown commands. If that check fails, a person is asked."
+        method: "Rules, then a model, then a person"
+        products: [bitcode]
+      - id: input-repair
+        title: "Repair bad tool input"
+        problem: "Models send a number as text, or use the wrong field name."
+        built: "The input is compared with the tool’s schema. Simple mistakes are fixed, and clear errors go back to the model."
+        method: "JSON Schema validation and repair"
+        products: [bitcode]
+      - id: loop-detection
+        title: "Stop an agent that repeats"
+        problem: "An agent can try the same thing again and again."
+        built: "When the same tool pattern repeats three times, the agent is told to stop and try another way."
+        method: "Loop detection"
+        products: [bitcode]
+      - id: reminders
+        title: "Remind without filling history"
+        problem: "Long chats make a model forget its rules."
+        built: "Short reminders go into a copy of the messages for one request. They are never saved in the history."
+        method: "Copy on inject"
+        products: [bitcode]
+
+  - id: context
+    name: Context
+    note: "What it sees"
+    text: "Context is everything the model can see for one answer. Long conversations are shortened to fit."
+    topics:
+      - id: compaction
+        title: "Shorten long chats"
+        problem: "A long chat costs more, and it can become too big for the model."
+        built: "Older messages become a summary. Dates, decisions and open work stay. Recent messages stay word for word."
+        method: "Rolling summary (compaction)"
+        products: [orvia]
+      - id: time
+        title: "Understand time"
+        problem: "“Tomorrow” means something different when you read it the next day."
+        built: "Each message keeps its original time and time zone. The model also sees how long ago the last message was."
+        method: "Time labels"
+        products: [orvia]
+      - id: device-state
+        title: "Know the situation"
+        problem: "A short question often depends on where you are and what you are doing."
+        built: "With permission, the phone adds battery, network, approximate location and recently used apps."
+        method: "Fresh device data for each request"
+        products: [orvia]
+      - id: token-estimate
+        title: "Leave room for every language"
+        problem: "Common token estimates are too low for scripts such as Bangla."
+        built: "The size is estimated from bytes, not letters. This leaves more room for Bangla."
+        method: "Byte-based token estimate"
+        products: [orvia]
+
+  - id: memory
+    name: Memory
+    note: "What it learns about you"
+    text: "Memory stays in plain text notes. The person can read and change them."
+    topics:
+      - id: notes
+        title: "Keep notes people can read"
+        problem: "Memory hidden in a database is hard to check or correct."
+        built: "One short Markdown file per topic. The model sees a list of notes and opens only what it needs."
+        method: "Plain files, loaded when needed"
+        products: [orvia]
+      - id: sources
+        title: "Know where a fact came from"
+        problem: "Old or guessed facts make bad answers."
+        built: "Each fact keeps its source and date. The instructions tell the model never to save a guess."
+        method: "Source and date on each fact"
+        products: [orvia]
+      - id: writing-style
+        title: "Learn how a person writes"
+        problem: "Everyone likes a different style of answer."
+        built: "A clear request is saved at once. A habit is saved as an observation, not as a rule."
+        method: "Requests and observations kept apart"
+        products: [orvia]
+      - id: fact-extraction
+        title: "Save facts before they fade"
+        problem: "Each new summary of a chat loses some detail."
+        built: "Before old messages are shortened, lasting facts are picked out, compared with the notes and saved."
+        method: "Fact extraction during compaction"
+        products: [orvia]
+      - id: private-chat
+        title: "Have a private chat"
+        problem: "Some conversations should leave nothing behind."
+        built: "A private chat can read saved notes but cannot change them. Its messages are not saved."
+        method: "In-memory session"
+        products: [orvia]
+
+  - id: skills
+    name: Skills
+    note: "What it knows"
+    text: "A skill is a short guide that teaches an agent one job."
+    topics:
+      - id: on-demand
+        title: "Load a skill when needed"
+        problem: "Putting every guide in every request wastes space."
+        built: "The agent sees a short list and opens the full guide only for that job."
+        method: "Load on demand"
+        products: [bitcode]
+      - id: folder-guides
+        title: "Explain each folder"
+        problem: "An agent does not know how your files are organized."
+        built: "A folder can have its own guide. It arrives when the agent first opens something there."
+        method: "AGENTS.md files"
+        products: [orvia]
+      - id: safety-skills
+        title: "Teach the safety check"
+        problem: "A risky Python script looks different from a risky shell command."
+        built: "The safety model gets a guide for the language it is checking: Bash, PowerShell, Python, Go or JavaScript."
+        method: "Language detection and skills"
+        products: [bitcode]
+      - id: slides
+        title: "Teach an agent to make slides"
+        problem: "An agent needs to know the format before it can write good slides."
+        built: "A skill file explains the format, so an agent can write the same Markdown file as a person."
+        method: "Skill file"
+        products: [uslides]
+
+  - id: mcp
+    name: MCP
+    note: "What it can use"
+    text: "MCP is a common way to connect an agent to other apps, such as approvals and shared tasks."
+    topics:
+      - id: credentials
+        title: "Keep passwords away from the model"
+        problem: "The model should use an account without seeing its password."
+        built: "The phone holds the sign-in details. The model sees only a short list of connected accounts."
+        method: "Credentials kept in the host"
+        products: [orvia]
+      - id: tool-search
+        title: "Find the right tool"
+        problem: "A long list of tools costs tokens and leads to wrong choices."
+        built: "The agent searches for a tool and gets its details only when it needs them."
+        method: "Tool search"
+        products: [orvia]
+      - id: servers
+        title: "Offer my products to agents"
+        problem: "An agent cannot use a product that only has buttons."
+        built: "Agents can ask for an approval or take a shared task through MCP."
+        method: "MCP servers"
+        products: [gatekeeper, workboard]
+
+  - id: model
+    name: AI model
+    text: "The model changes often. The rest of the system should not depend on one company."
+    topics:
+      - id: adapters
+        title: "Change the model easily"
+        problem: "Each company has a different API."
+        built: "One interface works with Anthropic, OpenAI, OpenRouter and other compatible services."
+        method: "Provider adapters"
+        products: [bitcode]
+      - id: streaming
+        title: "Make long tool work faster"
+        problem: "Sending the full history again for each tool call is slow."
+        built: "An open connection stays ready between steps, and the service continues from the last answer."
+        method: "WebSocket and response IDs"
+        products: [bitcode]
+
+  - id: reliability
+    name: Reliability
+    note: "Recovery, records, tracing and cost"
+    text: "Real use means crashes, lost connections and bills. The agent must continue, and its work must be easy to check."
+    topics:
+      - id: recovery
+        title: "Continue after a crash"
+        problem: "The phone can close the app in the middle of an answer."
+        built: "Every step is already saved. After a restart, Orvia reads the record and continues. In a test, the app was closed right after a file change. The result was one answer and one change."
+        method: "Append-only log and replay (durability)"
+        products: [orvia]
+      - id: no-repeats
+        title: "Never do a change twice"
+        problem: "After a crash, nobody knows if the email was sent."
+        built: "Orvia first checks what happened. If it still cannot tell, it asks the person and does not repeat the action."
+        method: "Recovery check, at-most-once changes"
+        products: [orvia]
+      - id: backoff
+        title: "Try again with care"
+        problem: "Networks fail, and quick repeated tries make it worse."
+        built: "BitCode waits longer after each failure, up to 16 seconds. You can cancel at any time."
+        method: "Exponential backoff (fault tolerance)"
+        products: [bitcode]
+      - id: traces
+        title: "See what the agent did"
+        problem: "Without a record, a bad answer is hard to explain."
+        built: "Each model call, tool and safety check is recorded with its time, result and errors. The text of the chat is left out."
+        method: "Structured logs and traces"
+        products: [bitcode]
+      - id: cost
+        title: "Know what it costs"
+        problem: "Hidden work, such as summaries and searches, also costs money."
+        built: "Every request has a usage record. It shows the service, the tokens and whether it worked."
+        method: "Usage record for each request"
+        products: [orvia, bitcode]
+
+  - id: systems
+    name: Systems engineering
+    note: "Queues, storage, servers and deployment"
+    text: "A queue-based design cut CPU use by 93%. I also wrote a Redis-compatible server in Rust."
+    topics:
+      - id: queues
+        title: "Cut CPU use by 93%"
+        problem: "The old design used too much CPU."
+        built: "I moved the work to a queue-based design."
+        method: "Queue-based processing"
+        products: [zeuz]
+      - id: storage
+        title: "Store chats safely"
+        problem: "Two writes at once, or a crash during a write, can damage a file."
+        built: "One writer for each chat adds lines to the end of a file. An unfinished last line is removed on restart."
+        method: "Actor per chat, append-only log"
+        products: [orvia]
+      - id: redis
+        title: "Learn by building Redis"
+        problem: "I wanted to understand how a fast data store works."
+        built: "I wrote a server that works with Redis clients."
+        method: "Redis protocol"
+        products: [redis]
