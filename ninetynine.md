@@ -1,7 +1,7 @@
 ---
 layout: default
 title: ninetynine.systems
-description: ninetynine.systems is my software studio. It makes Gatekeeper, an approval gateway for people, AI agents and machines.
+description: ninetynine.systems is my software studio. It makes Gatekeeper, uslides, Orvia and Islamic Reflections.
 ---
 
 <h1>ninetynine.systems</h1>
@@ -18,7 +18,7 @@ description: ninetynine.systems is my software studio. It makes Gatekeeper, an a
 <section class="entry">
   <div class="entry-head">
     <h3>Gatekeeper</h3>
-    <p class="entry-meta">Rust, axum, SQLite, React, Expo</p>
+    <p class="entry-meta">Go, PostgreSQL, React, Expo</p>
   </div>
   <p class="entry-period">Approval gateway</p>
   <div class="prose">
@@ -29,13 +29,41 @@ description: ninetynine.systems is my software studio. It makes Gatekeeper, an a
       approved, Gatekeeper keeps a signed record of who said yes, when, and why.
     </p>
     <p>
-      It's written in Rust, on axum and SQLite, with a <code>gk</code> CLI, a
+      It's written in Go with PostgreSQL. It has a <code>gk</code> CLI, a
       hash-chained audit ledger, a React dashboard, and an Expo app so you can
       approve from your phone.
     </p>
   </div>
   <div class="link-row">
     <a href="https://gatekeeper.now">gatekeeper.now</a>
+  </div>
+</section>
+
+<section class="entry">
+  <div class="entry-head">
+    <h3>uslides</h3>
+    <p class="entry-meta">TypeScript</p>
+  </div>
+  <p class="entry-period">Slides from one Markdown file</p>
+  <div class="prose">
+    <p>
+      A slides app that runs in your browser. It works offline and needs no
+      account. AI agents can write decks for it too.
+    </p>
+  </div>
+  <div class="link-row">
+    <a href="https://uslides.ninetynine.systems/">uslides.ninetynine.systems</a>
+  </div>
+</section>
+
+<section class="entry">
+  <div class="entry-head">
+    <h3>Orvia</h3>
+    <p class="entry-meta">Android</p>
+  </div>
+  <p class="entry-period">Coming soon</p>
+  <div class="prose">
+    <p>An AI assistant and home screen for Android.</p>
   </div>
 </section>
 

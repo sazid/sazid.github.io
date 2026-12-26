@@ -46,11 +46,13 @@ description: Notable systems, tools, apps, and experiments by Mohammed Sazid Al 
     </div>
     {% endif %}
 
+    {% if project.links %}
     <div class="link-row">
       {% for link in project.links %}
       <a href="{{ link.url }}">{{ link.label }}</a>
       {% endfor %}
     </div>
+    {% endif %}
   </section>
   {% endfor %}
 </article>

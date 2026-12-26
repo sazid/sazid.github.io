@@ -3,6 +3,57 @@ summary:
   title: Projects
   intro: Things I've built over the years, newest first. Systems projects, developer tools, Android apps, university work and experiments.
 projects:
+- name: ZeuZ Test Studio and SDK
+  period: 2026
+  stack: Python, TypeScript, React, Django
+  status: Product at Automation Solutionz
+  links:
+  - label: zeuz.ai
+    url: https://www.zeuz.ai
+  summary: "An AI testing product for web and desktop. Its Python SDK lets coding agents such as Claude Code and Codex write, run and report tests."
+  details:
+  - "I lead the product with a team of 10, and I designed the SDK."
+  - "The SDK covers web, API, mobile, desktop, database, performance, accessibility and security testing."
+  - "A test counts as covered only when it passes reliably and a person has verified it."
+- name: Orvia
+  period: 2026
+  stack: Web, Kotlin, TypeScript, Cloudflare Workers, PostgreSQL
+  status: In development
+  summary: "An AI assistant and home screen for Android."
+  details:
+  - "Keeps memory in plain text notes and summarizes long conversations to fit the model's limit."
+  - "Continues tasks after the app restarts."
+  - "Started in Kotlin. Moved to a web-based design after four measured trials on a real phone."
+- name: Gatekeeper
+  period: 2026
+  stack: Go, PostgreSQL, React, Expo
+  status: Active
+  links:
+  - label: gatekeeper.now
+    url: https://gatekeeper.now
+  summary: "Asks a person to approve risky actions by AI agents, and keeps a signed record of every decision."
+  details:
+  - "Works from the web, phone, command line, MCP and GitHub Actions."
+- name: uslides
+  period: 2026
+  stack: TypeScript
+  status: Active
+  links:
+  - label: Open the app
+    url: https://uslides.ninetynine.systems/
+  - label: GitHub
+    url: https://github.com/Ninetynine-Systems/uslides
+  summary: "A slides app that runs in the browser. A deck is one Markdown file."
+  details:
+  - "Works offline and needs no account."
+  - "Includes a skill file, so AI agents can write decks too."
+- name: Workboard
+  period: 2026
+  stack: Go, SQLite, MCP
+  status: In use, private code
+  summary: "A shared task list where people and AI agents take work, report progress and hand it over."
+  details:
+  - "Agents connect through MCP. People use the web board."
 - name: BitCode
   period: 2026
   stack: Go, LLM providers, terminal UI, agent tools

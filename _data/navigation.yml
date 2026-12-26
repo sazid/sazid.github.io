@@ -2,6 +2,8 @@
   link: /
 - name: About
   link: /about.html
+- name: "2026"
+  link: /2026.html
 - name: ninetynine.systems
   link: /ninetynine.html
 - name: Projects

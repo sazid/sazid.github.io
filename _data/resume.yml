@@ -10,15 +10,7 @@ profiles:
   - label: LinkedIn
     url: https://www.linkedin.com/in/sazidz/
 
-summary:
-  Systems-oriented Technical Lead with 8+ years of experience building
-  high-performance platforms, agentic AI systems, scalable infrastructure, and
-  ground-up systems/developer tools in Python, Go, and Rust. Architected ZeuZ's
-  AI-powered codebase analyzer and agentic development workflows, and now
-  leading ZeuZ Test Studio — an agentic testing platform — alongside the
-  platform's move to full self-serve SaaS. Cut operations cost by reducing
-  system CPU usage by 93% and enabled 4000+ daily test deployments per client. Strong
-  focus on reliability, security, and deep systems engineering.
+summary: "Technical Lead with 8+ years of experience building AI products, developer tools and high-performance systems in Python, Go, TypeScript and Rust. Built ZeuZ's first AI features in 2024, and has relied on AI agents for daily work since 2026. Leads ZeuZ Test Studio, an AI testing product, and its SDK, which lets agents such as Claude Code and Codex write and run tests. Cut system CPU usage by 93% and enabled 4000+ daily test deployments per client."
 
 skills:
   - label: Core Technologies
@@ -26,20 +18,31 @@ skills:
   - label: Cloud & Infrastructure
     details: AWS EC2/S3, S3-compatible object storage, Google Cloud BigQuery, Nginx, CI/CD, GitHub Actions, Ansible/Bash, GraphQL, WebSocket
   - label: AI & Agentic Systems
-    details: LLM orchestration, OpenAI, Claude Agent SDK, OpenAI Codex SDK, OpenCode, agentic code review, agentic CLI tooling, human-in-the-loop automation, LangChain
+    details: AI agents built from scratch, Claude Agent SDK, OpenAI Codex SDK, OpenCode, MCP, agent skills, context management, AI code review, human approval steps, LangChain, OpenAI
 
 experience:
   - role: Technical Lead
     company: Automation Solutionz
     location: Remote, Canada
-    period: Mar 2023 - present
+    period: 2026 - present
     highlights:
-      - Cut down costs by engineering a scalable test deployment architecture, achieving 93% CPU reduction and 4000+ daily deployments per client through Redis-based distributed queuing.
-      - Architected and launched ZeuZ's AI-powered Codebase Analyzer microservice that turns repository analysis and artifact scanning into automated, human-reviewed implementation, orchestrating multiple LLM backends (Claude Agent SDK, OpenAI Codex SDK, OpenCode) behind a single service.
-      - Leading ZeuZ Test Studio, a ground-up agentic testing platform — carried it from ideation through architecture to a complete interactive prototype — while helping drive ZeuZ's shift to full self-serve SaaS with public signup.
-      - Built agentic development workflows with worktree isolation, human-in-the-loop feedback, diff/commit review, PR creation, and persona-based AI review, then productionized them with Docker/GHCR CI builds, SQL migrations, structured logging, and OpenTelemetry tracing.
-      - Spearheading the idea, planning, and team-led development of an S3-compatible object storage migration away from single-host disk storage, guiding the move toward shared uploads and preparing ZeuZ for horizontal scaling and multi-machine deployments.
-      - Implemented secure authentication system using PASETO tokens, fixing 33 vulnerabilities with 10x-30x performance improvement.
+      - "Lead ZeuZ Test Studio, an AI testing product for web and desktop. Took it from first idea to a working product in under six months with a team of 10 (7 engineers, 2 QA engineers, 1 technical writer)."
+      - "Championed the product through early internal doubt, and present it to customers and prospects. Set the rule that a test counts as covered only when it passes reliably and a person has verified it."
+      - "Designed and led the ZeuZ SDK (Python), and wrote much of it. The first version was ready in under a week. Coding agents such as Claude Code and Codex use it to write, run and report tests for web, API, mobile, desktop, database, performance, accessibility and security."
+      - "Built Agentic Implement and the AI codebase analyzer: an agent reads a repository, writes a plan, waits for a person to review it, makes the change and opens a pull request."
+      - "Built AI pull request reviews. Several AI reviewers, each with its own focus such as security or performance, check a pull request at the same time, and people apply or reject each suggestion."
+      - "Built the cloud service that runs these agents (Claude Agent SDK, OpenAI Codex SDK, OpenCode), with a job queue, limits on parallel jobs, progress tracking and a separate Git worktree for each job."
+      - "Led the team's move from single-host disk storage to S3-compatible object storage, and helped move ZeuZ to self-serve SaaS with public signup."
+      - "Designed and taught a bootcamp on AI-assisted engineering for a client's developers and QA engineers."
+
+  - role: Technical Lead
+    company: Automation Solutionz
+    location: Remote, Canada
+    period: Mar 2023 - 2025
+    highlights:
+      - "Cut down costs by engineering a scalable test deployment architecture, achieving 93% CPU reduction and 4000+ daily deployments per client through Redis-based distributed queuing."
+      - "Built ZeuZ's first AI features in 2024: explaining and improving test cases, and suggesting step descriptions."
+      - "Implemented secure authentication system using PASETO tokens, fixing 33 vulnerabilities with 10x-30x performance improvement."
 
   - role: Software Engineer
     company: Automation Solutionz
@@ -60,14 +63,15 @@ experience:
 
 projects:
   - name: Ninetynine Systems
-    stack: Rust, Kotlin, TypeScript, React Native
+    stack: Go, TypeScript, Kotlin, React Native
     link:
       label: ninetynine.systems
       url: https://ninetynine.systems
     highlights:
-      - Building a four-product indie suite near-solo with AI agents doing most of the implementation — including Orvia, an AI-native Android launcher with durable multi-turn agent runs, tool-use consent, multi-provider LLM routing, and append-only event-log storage.
-      - Built Gatekeeper, a human-approval gateway for AI agents — Rust REST API and CLI, tamper-evident hash-chained ledger, durable outbox with webhooks/SSE/email, React approval inbox, and Expo mobile companion.
-      - Built Billhead, a mobile-first invoicing SaaS (TypeScript monorepo, separate product/admin control planes, Stripe, API-enforced entitlements), and Planner, a local-first cross-platform weekly planner.
+      - "Orvia (Android, in development): an AI assistant and home screen. Keeps memory in plain text notes and continues tasks after a restart. Moved from Kotlin to a web-based design after four trials on a real phone."
+      - "Gatekeeper (Go, PostgreSQL, React, Expo): asks a person to approve risky actions by AI agents and keeps a signed record of every decision. Works from the web, phone, command line, MCP and GitHub Actions."
+      - "uslides (TypeScript): a browser slides app. A deck is one Markdown file, so AI agents can write it too."
+      - "Workboard (Go, SQLite, MCP): a shared task list where people and AI agents take work and hand it over."
 
   - name: BitCode
     stack: Go, LLM Providers, Agent Tools, Terminal UI
@@ -75,7 +79,7 @@ projects:
       label: github/bitcode
       url: https://github.com/sazid/bitcode
     highlights:
-      - Built a Go agentic coding CLI similar to Codex/Claude Code — TUI and single-shot modes, multi-provider LLM backends, file/shell/web tools, subagents, resumable conversations, context compaction, and LLM-backed tool guards.
+      - "Built a coding agent for the terminal, similar to Claude Code and Codex, with several LLM providers, subagents, resumable sessions, context compaction and safety checks on risky commands."
 
   - name: Redis-compatible Server
     stack: Rust, mio, RESP, AOF
