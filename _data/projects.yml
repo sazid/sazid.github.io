@@ -72,7 +72,7 @@ projects:
   - Ships file, shell, web, todo, skill, compact, and agent tools alongside dynamic system and plugin reminders.
   - Works with Anthropic, OpenAI, OpenRouter, OpenAI-compatible endpoints, multimodal inputs, and WebSocket streaming.
   showcase:
-  - type: image
+  - type: recording
     label: Terminal recording
     src: https://asciinema.org/a/850426.svg
     href: https://asciinema.org/a/850426
@@ -153,21 +153,24 @@ projects:
   - Supports optional reminder notifications, content caching, theme controls, font size settings, and language preferences.
   - Uses Arabic-friendly typography, multilingual content, Expo mobile builds, a Zig CLI, and static structured content data.
   showcase:
-  - type: image
-    label: Daily reflection screen
-    src: https://play-lh.googleusercontent.com/tQ1fc_W7qMrFgHcpvMl3SlfIhXtwwvLHvGM9waXv7GrAIEVNIWphF2l0K1Hr8GnbBLJ5qVtJsIZ9MC5BnN9KDg=w1052-h592
+  - type: screenshot
+    src: /assets/images/work/reflections-1.webp
+    width: 273
+    height: 592
     href: https://play.google.com/store/apps/details?id=systems.ninetynine.ir
-    alt: Islamic Reflections daily reflection screen
-  - type: image
-    label: Library screen
-    src: https://play-lh.googleusercontent.com/b0ACHLDZKvZvDssUQqUlnBqBPr9usQUp22to3LcJ2Ojvh4o5qDL29EJs4pS-DxXMfNV0i32RF0XSLbMs-Zqwt44=w1052-h592
+    alt: "Islamic Reflections: the reflection for this morning, with Arabic text and a translation"
+  - type: screenshot
+    src: /assets/images/work/reflections-2.webp
+    width: 273
+    height: 592
     href: https://play.google.com/store/apps/details?id=systems.ninetynine.ir
-    alt: Islamic Reflections library screen
-  - type: image
-    label: Settings screen
-    src: https://play-lh.googleusercontent.com/3833F5cancut3AWDyG95ajwhjYvVf8A8NP61XyhQtmgIED5qO3y8o27QWGYtsM5hRe0e8BarRKTjBoKaL9ElLA=w1052-h592
+    alt: "Islamic Reflections: the library with stories, supplications and topics"
+  - type: screenshot
+    src: /assets/images/work/reflections-3.webp
+    width: 273
+    height: 592
     href: https://play.google.com/store/apps/details?id=systems.ninetynine.ir
-    alt: Islamic Reflections settings screen
+    alt: "Islamic Reflections: a list of stories about prophets"
 - name: Conway Life
   period: 2025
   stack: Mojo, Python interop, pygame
@@ -179,10 +182,12 @@ projects:
   details:
   - Exercises Mojo and Python boundaries with a visual simulation loop.
   showcase:
-  - type: image
-    label: Simulation demo
-    src: https://raw.githubusercontent.com/sazid/conway-life/HEAD/demo.gif
-    alt: Conway's Game of Life simulation
+  - type: screenshot
+    src: /assets/images/work/conway-life.webp
+    width: 1280
+    height: 720
+    href: https://raw.githubusercontent.com/sazid/conway-life/HEAD/demo.gif
+    alt: "Conway’s Game of Life running in a window next to its Mojo code"
 - name: Fireflake
   period: 2024
   stack: Mojo
@@ -360,11 +365,11 @@ projects:
   details:
   - Built around operational reliability for remote automation nodes.
   showcase:
-  - type: image
+  - type: diagram
     label: Node manager screen
     src: https://raw.githubusercontent.com/sazid/node_manager/HEAD/docs/node_manager.png
     alt: Node manager screen
-  - type: image
+  - type: diagram
     label: Node state flowchart
     src: https://raw.githubusercontent.com/sazid/node_manager/HEAD/docs/node_state_decision_flowchart.png
     alt: Node state decision flowchart
@@ -390,18 +395,24 @@ projects:
   details:
   - Small desktop UI project from the C#/.NET period.
   showcase:
-  - type: image
-    label: Login screen
-    src: https://raw.githubusercontent.com/sazid/rich-editor/HEAD/img/login.png
-    alt: Rich Editor login screen
-  - type: image
-    label: Editor screen
-    src: https://raw.githubusercontent.com/sazid/rich-editor/HEAD/img/editor.png
-    alt: Rich Editor editor screen
-  - type: image
-    label: Menu screen
-    src: https://raw.githubusercontent.com/sazid/rich-editor/HEAD/img/menu.png
-    alt: Rich Editor menu screen
+  - type: screenshot
+    src: /assets/images/work/rich-editor-1.webp
+    width: 257
+    height: 212
+    href: https://raw.githubusercontent.com/sazid/rich-editor/HEAD/img/login.png
+    alt: "Rich Editor: the login window"
+  - type: screenshot
+    src: /assets/images/work/rich-editor-2.webp
+    width: 801
+    height: 482
+    href: https://raw.githubusercontent.com/sazid/rich-editor/HEAD/img/editor.png
+    alt: "Rich Editor: formatted text and the About window"
+  - type: screenshot
+    src: /assets/images/work/rich-editor-3.webp
+    width: 801
+    height: 482
+    href: https://raw.githubusercontent.com/sazid/rich-editor/HEAD/img/menu.png
+    alt: "Rich Editor: the Edit and Format menus"
 - name: Bank Management System
   period: 2021-2025
   stack: Java, JavaFX, Swing, MariaDB
@@ -413,18 +424,24 @@ projects:
   details:
   - Covers account, transaction, and administration flows across Java desktop UI patterns.
   showcase:
-  - type: image
-    label: Bank management screen 1
-    src: https://raw.githubusercontent.com/sazid/bank-management-system/HEAD/images/1.png
-    alt: Bank Management System screen 1
-  - type: image
-    label: Bank management screen 2
-    src: https://raw.githubusercontent.com/sazid/bank-management-system/HEAD/images/2.png
-    alt: Bank Management System screen 2
-  - type: image
-    label: Bank management screen 3
-    src: https://raw.githubusercontent.com/sazid/bank-management-system/HEAD/images/3.png
-    alt: Bank Management System screen 3
+  - type: screenshot
+    src: /assets/images/work/bank-1.webp
+    width: 796
+    height: 498
+    href: https://raw.githubusercontent.com/sazid/bank-management-system/HEAD/images/1.png
+    alt: "Bank Management System: the login page"
+  - type: screenshot
+    src: /assets/images/work/bank-2.webp
+    width: 796
+    height: 498
+    href: https://raw.githubusercontent.com/sazid/bank-management-system/HEAD/images/2.png
+    alt: "Bank Management System: editing a user account"
+  - type: screenshot
+    src: /assets/images/work/bank-3.webp
+    width: 796
+    height: 498
+    href: https://raw.githubusercontent.com/sazid/bank-management-system/HEAD/images/3.png
+    alt: "Bank Management System: a list of transactions and a transfer window"
 - name: Exam Management System
   period: 2021-2023
   stack: Vue, Python
@@ -438,7 +455,7 @@ projects:
   details:
   - Covers CRUD workflows and product-style admin screens across two implementations.
   showcase:
-  - type: image
+  - type: video
     label: Demo video thumbnail
     src: https://img.youtube.com/vi/KIqVNJRba_Y/0.jpg
     href: https://www.youtube.com/watch?v=KIqVNJRba_Y
@@ -454,18 +471,24 @@ projects:
   details:
   - Explores always-available browser workflows on Windows.
   showcase:
-  - type: image
-    label: Floating browser screen 1
-    src: https://raw.githubusercontent.com/sazid/Floater/HEAD/screenshots/1.jpg
-    alt: Floater screenshot 1
-  - type: image
-    label: Floating browser screen 2
-    src: https://raw.githubusercontent.com/sazid/Floater/HEAD/screenshots/2.png
-    alt: Floater screenshot 2
-  - type: image
-    label: Floating browser screen 3
-    src: https://raw.githubusercontent.com/sazid/Floater/HEAD/screenshots/3.png
-    alt: Floater screenshot 3
+  - type: screenshot
+    src: /assets/images/work/floater-1.webp
+    width: 1030
+    height: 771
+    href: https://raw.githubusercontent.com/sazid/Floater/HEAD/screenshots/1.jpg
+    alt: "Floater: a small browser window"
+  - type: screenshot
+    src: /assets/images/work/floater-2.webp
+    width: 1280
+    height: 746
+    href: https://raw.githubusercontent.com/sazid/Floater/HEAD/screenshots/2.png
+    alt: "Floater: the see-through browser window above other windows"
+  - type: screenshot
+    src: /assets/images/work/floater-3.webp
+    width: 1030
+    height: 773
+    href: https://raw.githubusercontent.com/sazid/Floater/HEAD/screenshots/3.png
+    alt: "Floater: a video with the menu open"
 - name: GoWiki
   period: 2020
   stack: Go, file-system storage
@@ -520,18 +543,24 @@ projects:
   - Reached 1k+ installs and a consistent user base.
   - Used a hidden WebView flow to navigate portal pages and collect notification data while handling short-lived sessions.
   showcase:
-  - type: image
-    label: App screen 1
-    src: https://raw.githubusercontent.com/sazid/aiub-app/HEAD/images/1.jpg
-    alt: AIUBian app screen 1
-  - type: image
-    label: App screen 2
-    src: https://raw.githubusercontent.com/sazid/aiub-app/HEAD/images/2.jpg
-    alt: AIUBian app screen 2
-  - type: image
-    label: Activity analytics
-    src: https://raw.githubusercontent.com/sazid/aiub-app/HEAD/screenshots/analytics/activity-over-time.png
-    alt: AIUBian activity analytics
+  - type: screenshot
+    src: /assets/images/work/aiubian-1.webp
+    width: 409
+    height: 840
+    href: https://raw.githubusercontent.com/sazid/aiub-app/HEAD/images/1.jpg
+    alt: "AIUBian: the login page"
+  - type: screenshot
+    src: /assets/images/work/aiubian-2.webp
+    width: 409
+    height: 840
+    href: https://raw.githubusercontent.com/sazid/aiub-app/HEAD/images/2.jpg
+    alt: "AIUBian: the menu with portal, notices and academic calendar"
+  - type: screenshot
+    src: /assets/images/work/aiubian-3.webp
+    width: 990
+    height: 860
+    href: https://raw.githubusercontent.com/sazid/aiub-app/HEAD/screenshots/analytics/activity-over-time.png
+    alt: "AIUBian: a chart of active users, with 577 in 30 days"
 - name: Arduino RC Car
   period: 2019
   stack: C++, Arduino Uno, HC-05 Bluetooth, Adafruit Motor Shield
@@ -543,7 +572,7 @@ projects:
   details:
   - Hardware-oriented project outside the usual backend/mobile track.
   showcase:
-  - type: image
+  - type: diagram
     label: Motor wiring diagram
     src: https://raw.githubusercontent.com/sazid/ArduinoRCcar/HEAD/motor_diagram.jpg
     alt: Arduino RC car motor wiring diagram
@@ -571,21 +600,24 @@ projects:
   - Built around unlock-triggered reminders for lightweight recurring prompts.
   - Designed as a small utility with a direct input-and-remind interaction model.
   showcase:
-  - type: image
-    label: Reminder screen
-    src: https://play-lh.googleusercontent.com/3x4ciNxwiQe6CPlgM7Vr5RI6GQHOZ2z0bLmBcsPiDp3rdCzrs4iMEJy6AMeZwJk_05Ln=w1052-h592
+  - type: screenshot
+    src: /assets/images/work/unlockify-1.webp
+    width: 318
+    height: 592
     href: https://play.google.com/store/apps/details?id=com.mohammedsazid.unlockify
-    alt: Unlockify reminder screen
-  - type: image
-    label: Unlock reminder flow
-    src: https://play-lh.googleusercontent.com/uCPJdzGp1xuEfYq3EiybaMNFJMnJsnya_8HgB1Xb6xFQvlw_Rm1xXiO5c6L-WlyWjww=w1052-h592
+    alt: "Unlockify: a reminder with its settings"
+  - type: screenshot
+    src: /assets/images/work/unlockify-2.webp
+    width: 318
+    height: 592
     href: https://play.google.com/store/apps/details?id=com.mohammedsazid.unlockify
-    alt: Unlockify unlock reminder flow
-  - type: image
-    label: Reminder settings
-    src: https://play-lh.googleusercontent.com/9suJEKcBYkp_v0irBlVbeXzi5IxnzN6vz_dRKsy3gv5fko86zxE02f8_TpxNuPQtrXWB=w1052-h592
+    alt: "Unlockify: choosing a color for a reminder"
+  - type: screenshot
+    src: /assets/images/work/unlockify-3.webp
+    width: 318
+    height: 592
     href: https://play.google.com/store/apps/details?id=com.mohammedsazid.unlockify
-    alt: Unlockify reminder settings
+    alt: "Unlockify: the same reminder in blue"
 - name: Locker
   period: 2018
   stack: Java, Android, device admin
@@ -600,16 +632,18 @@ projects:
   - Uses a simple timer-and-lock flow while still allowing incoming calls.
   - Handles the device-admin lifecycle needed for locking and uninstalling the app.
   showcase:
-  - type: image
-    label: Lock timer screen
-    src: https://play-lh.googleusercontent.com/hIjPh1bsJ-aw_vtNMRX29Ts3A9LegH-SPeG2s7aOeAMnpsrq7nBbGrUPmyor0GOwUw=w1052-h592
+  - type: screenshot
+    src: /assets/images/work/locker-1.webp
+    width: 318
+    height: 592
     href: https://play.google.com/store/apps/details?id=com.mohammedsazid.android.locker
-    alt: Locker lock timer screen
-  - type: image
-    label: Active lock screen
-    src: https://play-lh.googleusercontent.com/pPpDO2Zh6WApOtzu18xxZ_zz4ixfSjdlRChslZS-3coxWsqkya5Kz01cVYsEkIxJ_rE=w1052-h592
+    alt: "Locker: the phone is about to lock, with a Cancel button"
+  - type: screenshot
+    src: /assets/images/work/locker-2.webp
+    width: 318
+    height: 592
     href: https://play.google.com/store/apps/details?id=com.mohammedsazid.android.locker
-    alt: Locker active lock screen
+    alt: "Locker: a timer set to 25 minutes"
 - name: Listr / Done
   period: 2016
   stack: Java, Android
@@ -648,21 +682,24 @@ projects:
   - Focused on fast startup and a lightweight browsing surface around Android WebView.
   - Published as an open source Android browser with no history, a tab-less multi-page model, and a simple minimal UI.
   showcase:
-  - type: image
-    label: Browser screen 1
-    src: https://play-lh.googleusercontent.com/2t0Xfc2xW5X2urKJUKCombkHpSfYDL5Qiqajc1_uULLhaJeSmDzILBR38l1MWHy19w=w1052-h592
+  - type: screenshot
+    src: /assets/images/work/browse-1.webp
+    width: 318
+    height: 592
     href: https://play.google.com/store/apps/details?id=com.mohammedsazid.android.browse
-    alt: Browse app screen 1
-  - type: image
-    label: Browser screen 2
-    src: https://play-lh.googleusercontent.com/7cLBpzd8wHPO8moZIoHIfAdnj6p3i2KbwY3_cHNnR_EipzqdqB6SYq_J3HghetPurnk=w1052-h592
+    alt: "Browse: a web page with the address bar at the bottom"
+  - type: screenshot
+    src: /assets/images/work/browse-2.webp
+    width: 318
+    height: 592
     href: https://play.google.com/store/apps/details?id=com.mohammedsazid.android.browse
-    alt: Browse app screen 2
-  - type: image
-    label: Browser screen 3
-    src: https://play-lh.googleusercontent.com/besCLEEKENSjQBfbl68eyuJ3SGzJg3Eo41GInIck6tW7CiYoUAW576jYJ7MFJd69vlvP=w1052-h592
+    alt: "Browse: a video page"
+  - type: screenshot
+    src: /assets/images/work/browse-3.webp
+    width: 318
+    height: 592
     href: https://play.google.com/store/apps/details?id=com.mohammedsazid.android.browse
-    alt: Browse app screen 3
+    alt: "Browse: open pages shown as cards"
 - name: Explore Launcher / Launsz
   period: 2015-2017
   stack: Java, Kotlin, SQLite, XML, Android SDK
@@ -670,13 +707,32 @@ projects:
   links:
   - label: GitHub
     url: https://github.com/sazid/Launsz
-  - label: Screenshots
+  - label: More screenshots
     url: https://drive.google.com/drive/folders/14pIsLjYUr8lO2Aj0AhAlch0WF6uq3JPe?usp=drive_link
   summary: Android launcher with app launching, widget support, contacts, icon-pack support, notes, and a productivity-oriented home screen.
   details:
   - Reduced memory usage from roughly 150 MB to 50 MB through image processing and display optimization.
   - Used background threading for jitter-free UI and shipped quick fixes through a rapid release cycle.
   - Reached a dedicated user base with regular feedback from active users.
+  showcase:
+  - type: screenshot
+    src: /assets/images/work/launcher-1.webp
+    width: 472
+    height: 840
+    href: https://drive.google.com/drive/folders/14pIsLjYUr8lO2Aj0AhAlch0WF6uq3JPe?usp=drive_link
+    alt: "Explore Launcher: a home screen with app icons and letters"
+  - type: screenshot
+    src: /assets/images/work/launcher-2.webp
+    width: 472
+    height: 840
+    href: https://drive.google.com/drive/folders/14pIsLjYUr8lO2Aj0AhAlch0WF6uq3JPe?usp=drive_link
+    alt: "Explore Launcher: colored letter tiles that open apps"
+  - type: screenshot
+    src: /assets/images/work/launcher-3.webp
+    width: 472
+    height: 840
+    href: https://drive.google.com/drive/folders/14pIsLjYUr8lO2Aj0AhAlch0WF6uq3JPe?usp=drive_link
+    alt: "Explore Launcher: the list of apps with a white icon pack"
 - name: Real-time Collaborative Tool
   period: 2015
   stack: CSS, web realtime concepts

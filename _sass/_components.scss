@@ -111,6 +111,19 @@ summary:hover { color: var(--text); }
 
 .entry-body > .shot { margin-bottom: var(--space-4); }
 
+// Screenshots of one project, side by side at the same height and never cut.
+// Each link carries --ratio (width / height). A row starts at the smallest height
+// that fits, 100px on a phone and 150px on a computer, then grows to 380px at most.
+.shots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+
+  a { flex: var(--ratio) 1 calc(var(--ratio) * clamp(100px, 16vw, 150px)); max-width: calc(var(--ratio) * 380px); }
+  .shot { height: auto; }
+}
+
 .showcase {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
