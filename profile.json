@@ -1,0 +1,48 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign home = site.data.home -%}
+{%- assign products = site.data.products -%}
+{%- assign resume = site.data.resume -%}
+{
+  "version": 1,
+  "about": "Facts about one person, built from the same files as the web pages. Read-only.",
+  "url": {{ "/" | absolute_url | jsonify }},
+  "updated": {{ site.time | date_to_xmlschema | jsonify }},
+  "name": {{ site.data.profile.name | jsonify }},
+  "headline": {{ home.tagline | jsonify }},
+  "summary": {{ resume.summary | jsonify }},
+  "identity": {{ site.data.profile.identity | jsonify }},
+  "contact": {{ site.data.profile.contact | jsonify }},
+  "layers": [
+    {% for layer in home.layers %}{
+      "name": {{ layer.name | jsonify }},
+      "text": {{ layer.text | jsonify }},
+      "products": [{% for id in layer.products %}{ "name": {{ products[id].name | jsonify }}, "url": {{ products[id].url | absolute_url | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}]
+    }{% unless forloop.last %},
+    {% endunless %}{% endfor %}
+  ],
+  "skills": {{ resume.skills | jsonify }},
+  "experience": {{ resume.experience | jsonify }},
+  "projects": [
+    {% for project in site.data.projects.projects %}{
+      "name": {{ project.name | jsonify }},
+      "period": {{ project.period | append: "" | jsonify }},
+      "status": {{ project.status | jsonify }},
+      "stack": {{ project.stack | jsonify }},
+      "summary": {{ project.summary | jsonify }},
+      "details": {{ project.details | jsonify }},
+      "links": {{ project.links | jsonify }}
+    }{% unless forloop.last %},
+    {% endunless %}{% endfor %}
+  ],
+  "open_source": {{ resume.open_source | jsonify }},
+  "talks": {{ resume.talks | jsonify }},
+  "education": {{ resume.education | jsonify }},
+  "cv_pdf": {{ resume.pdf | absolute_url | jsonify }},
+  "posts": [
+    {% for post in site.posts %}{ "title": {{ post.title | jsonify }}, "date": {{ post.date | date: "%Y-%m-%d" | jsonify }}, "url": {{ post.url | absolute_url | jsonify }} }{% unless forloop.last %},
+    {% endunless %}{% endfor %}
+  ]
+}

@@ -1,0 +1,56 @@
+{% assign project = include.project %}
+<section class="entry" id="{{ project.name | slugify }}">
+  <div class="entry-head">
+    <h3>{{ project.name }}</h3>
+    <p>{{ project.period }} &middot; {{ project.status }}</p>
+    <p>{{ project.stack }}</p>
+  </div>
+  <div class="entry-body">
+    {% if project.product %}
+    {% assign product = site.data.products[project.product] %}
+    {% include product-image.html product=product %}
+    {% endif %}
+    <p>{{ project.summary }}</p>
+    {% if include.full %}
+    <ul>
+      {% for detail in project.details %}
+      <li>{{ detail }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if project.links %}
+    <div class="link-row">
+      {% for link in project.links %}
+      <a href="{{ link.url }}">{{ link.label }}<span class="visually-hidden">: {{ project.name }}</span></a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if project.showcase or include.full != true %}
+    <details>
+      <summary>{% if include.full %}Examples{% else %}More{% endif %}<span class="visually-hidden">: {{ project.name }}</span></summary>
+      {% unless include.full %}
+      <ul>
+        {% for detail in project.details %}
+        <li>{{ detail }}</li>
+        {% endfor %}
+      </ul>
+      {% endunless %}
+      {% if project.showcase %}
+      <div class="showcase">
+        {% for item in project.showcase %}
+        <figure class="showcase-{{ item.type }}">
+          {% if item.type == "output" %}
+          <figcaption>{{ item.label }}</figcaption>
+          <pre tabindex="0"><code>{{ item.code | escape }}</code></pre>
+          {% else %}
+          <a href="{{ item.href | default: item.src }}"><img src="{{ item.src }}" alt="{{ item.alt | default: item.label }}" loading="lazy"></a>
+          <figcaption>{{ item.label }}</figcaption>
+          {% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </details>
+    {% endif %}
+  </div>
+</section>

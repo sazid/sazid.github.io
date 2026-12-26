@@ -1,0 +1,23 @@
+---
+layout: default
+title: Work
+description: AI products, systems, tools, apps and experiments by Mohammed Sazid Al Rashid.
+---
+
+{% assign projects = site.data.projects.projects %}
+
+<h1>Work</h1>
+
+<p class="prose">Things I've built, newest first. Two pages tell more: <a href="/2026.html">2026, a year of building with AI</a>, and <a href="/ninetynine.html">ninetynine.systems</a>, my software studio.</p>
+
+<h2>Built in 2026</h2>
+{% for project in projects %}
+{% assign period = project.period | append: "" %}
+{% if period contains "2026" %}{% include project.html project=project full=true %}{% endif %}
+{% endfor %}
+
+<h2>Earlier work</h2>
+{% for project in projects %}
+{% assign period = project.period | append: "" %}
+{% unless period contains "2026" %}{% include project.html project=project full=false %}{% endunless %}
+{% endfor %}

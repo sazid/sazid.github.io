@@ -1,0 +1,40 @@
+# Names and links used by the home page and profile.json. Other data files refer
+# to a product by its key here, so a name or link changes in one place.
+# `line`, `image` and `alt` are only needed for products listed under `featured`
+# in home.yml. Images are 880x550 WebP.
+zeuz_test_studio:
+  name: ZeuZ Test Studio
+  url: https://www.zeuz.ai
+  line: AI testing for web and desktop. I lead it.
+  image: /assets/images/products/zeuz.webp
+  alt: ZeuZ Test Studio dashboard with test runs, failures and release readiness
+zeuz:
+  name: ZeuZ
+  url: https://www.zeuz.ai
+bitcode:
+  name: BitCode
+  url: https://github.com/sazid/bitcode
+  line: A coding agent for the terminal.
+  image: /assets/images/products/bitcode.webp
+  alt: BitCode running in a terminal
+gatekeeper:
+  name: Gatekeeper
+  url: https://gatekeeper.now
+  line: People approve risky agent actions.
+  image: /assets/images/products/gatekeeper.webp
+  alt: "Gatekeeper website: nothing happens until someone says yes"
+uslides:
+  name: uslides
+  url: https://uslides.ninetynine.systems/
+  line: Slides from one Markdown file.
+  image: /assets/images/products/uslides.webp
+  alt: uslides editor with Markdown on the left and slides on the right
+orvia:
+  name: Orvia
+  url: /projects.html#orvia
+workboard:
+  name: Workboard
+  url: /projects.html#workboard
+redis:
+  name: Redis server
+  url: https://github.com/sazid/redis

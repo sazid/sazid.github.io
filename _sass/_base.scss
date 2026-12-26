@@ -1,3 +1,11 @@
+// Variable font, weights 400 to 700, Latin only. Licence: HankenGrotesk-OFL.txt
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('/assets/fonts/HankenGrotesk-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'JetBrains Mono';
   src: url('/assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');
@@ -12,75 +20,81 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--size-body);
-  line-height: var(--leading-body);
-  text-rendering: optimizeLegibility;
+  line-height: 1.55;
+  overflow-wrap: break-word;   // long web addresses and commands in old posts
   -webkit-text-size-adjust: 100%;
 }
 
-// Full page width. Tables use all of it.
 .shell {
-  width: 100%;
-  max-width: var(--shell);
+  max-width: calc(var(--shell) + 40px);
   margin: 0 auto;
-  padding: 0 var(--space-4);
+  padding: 0 20px;
 }
 
-// Comfortable reading width. Prose uses this, tables never do.
 .prose { max-width: var(--measure); }
 
-h1, h2, h3 {
-  line-height: var(--leading-heading);
-  font-weight: 700;
+h1, h2, h3 { font-weight: 700; text-wrap: balance; overflow-wrap: anywhere; }
+
+h1 {
+  margin: var(--space-6) 0 var(--space-5);
+  font-size: var(--size-h1);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
 }
 
-h1 { font-size: var(--size-h1); margin: var(--space-6) 0 var(--space-4); }
-h2 { font-size: var(--size-body); margin: var(--space-6) 0 var(--space-3); }
-h3 { font-size: var(--size-h3); margin: 0; }
+h2 { margin: var(--space-7) 0 var(--space-4); font-size: var(--size-h2); line-height: 1.2; }
+h3 { margin: 0 0 var(--space-1); font-size: var(--size-h3); line-height: 1.3; }
+
+// Posts write their own headings, often starting again at h1. Inside an article
+// they are all sub-headings, so they step down in size.
+.prose h1 { margin: var(--space-6) 0 var(--space-3); font-size: 1.625rem; line-height: 1.25; letter-spacing: 0; }
+.prose h2 { margin: var(--space-6) 0 var(--space-3); font-size: 1.375rem; }
+.prose h3 { margin: var(--space-5) 0 var(--space-2); }
 
 p { margin: 0 0 var(--space-4); }
 
-ul, ol { margin: 0 0 var(--space-4); padding-left: var(--space-5); }
+ul, ol { margin: 0 0 var(--space-4); padding-left: 1.25em; }
 li + li { margin-top: var(--space-2); }
 
-a { color: var(--link); text-decoration: none; }
-a:hover, a:focus-visible { text-decoration: underline; }
+// Links share the text colour, so the underline is what marks them as links.
+// Only the site header may remove it.
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
 
-// Visible focus for keyboard users on every focusable element.
-// Nothing in this project may override this with `outline: none`.
+a:hover { text-decoration-thickness: 3px; }
+
 :focus-visible {
-  outline: 2px solid var(--text);
+  outline: 3px solid var(--text);
   outline-offset: 2px;
 }
 
 code {
-  font-family: var(--font-mono);
-  font-size: 0.9375em;
-  background: var(--code-bg);
   padding: 0 var(--space-1);
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
 }
 
 pre {
   margin: 0 0 var(--space-4);
-  padding: var(--space-3);
+  padding: var(--space-4);
   overflow-x: auto;
-  border: var(--rule) solid var(--border);
+  border-radius: var(--radius);
   background: var(--code-bg);
   font-size: var(--size-small);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
-pre code { padding: 0; background: transparent; font-size: inherit; }
+pre code { padding: 0; font-size: inherit; overflow-wrap: normal; }
 
 img { max-width: 100%; height: auto; }
 
-hr {
-  border: 0;
-  border-top: var(--rule) solid var(--border);
-  margin: var(--space-6) 0;
-}
-
-// Present for screen readers, invisible on screen. Used for table captions
-// where an adjacent heading already names the table.
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -98,15 +112,12 @@ hr {
   top: -100px;
   z-index: 10;
   padding: var(--space-2) var(--space-3);
-  border: var(--rule) solid var(--border-strong);
-  background: var(--bg);
-  color: var(--text);
+  background: var(--text);
+  color: var(--bg);
 }
 
-.skip-link:focus { top: var(--space-2); text-decoration: none; }
+.skip-link:focus { top: var(--space-2); }
 
 // The skip link targets <main>, which needs tabindex="-1" to accept focus.
-// That would otherwise draw an outline on mouse click, which :focus-visible
-// already handles for keyboard users. This is the only permitted use of
-// `outline: none` in the project. Do not copy this pattern elsewhere.
+// This is the only permitted use of `outline: none` in the project.
 main:focus { outline: none; }

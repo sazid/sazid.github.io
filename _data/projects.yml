@@ -4,6 +4,7 @@ summary:
   intro: Things I've built over the years, newest first. Systems projects, developer tools, Android apps, university work and experiments.
 projects:
 - name: ZeuZ Test Studio and SDK
+  product: zeuz_test_studio
   period: 2026
   stack: Python, TypeScript, React, Django
   status: Product at Automation Solutionz
@@ -25,6 +26,7 @@ projects:
   - "Continues tasks after the app restarts."
   - "Started in Kotlin. Moved to a web-based design after four measured trials on a real phone."
 - name: Gatekeeper
+  product: gatekeeper
   period: 2026
   stack: Go, PostgreSQL, React, Expo
   status: Active
@@ -35,6 +37,7 @@ projects:
   details:
   - "Works from the web, phone, command line, MCP and GitHub Actions."
 - name: uslides
+  product: uslides
   period: 2026
   stack: TypeScript
   status: Active
@@ -55,6 +58,7 @@ projects:
   details:
   - "Agents connect through MCP. People use the web board."
 - name: BitCode
+  product: bitcode
   period: 2026
   stack: Go, LLM providers, terminal UI, agent tools
   status: Active

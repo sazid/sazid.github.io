@@ -1,14 +1,11 @@
-<nav class="nav" aria-label="Primary">
-  <p class="nav-label">Navigation</p>
-  <ul class="nav-links">
-    {% for item in site.data.navigation %}
-    <li>
-      {% if page.url == item.link %}
-      <span class="nav-current" aria-current="page">{{ item.name }}</span>
-      {% else %}
-      <a href="{{ item.link }}">{{ item.name }}</a>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-</nav>
+{% assign section = page.nav | default: layout.nav %}
+<header class="site-header">
+  <a class="site-name" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Mohammed Sazid Al Rashid</a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      {% for item in site.data.navigation %}
+      <li><a href="{{ item.link }}"{% if page.url == item.link %} aria-current="page"{% elsif section == item.name %} aria-current="true"{% endif %}>{{ item.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>

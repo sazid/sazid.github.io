@@ -1,62 +1,64 @@
 ---
 layout: default
-title: Home
 ---
+{% assign home = site.data.home %}
+{% assign products = site.data.products %}
 
-{% assign profile = site.data.profile %}
-
-<h1>{{ profile.name }}</h1>
-
-<h2 class="section-label">About</h2>
-
-<div class="sheet-grid">
-  <div class="sheet-wrap" tabindex="0" role="region" aria-label="Personal information">
-    <table class="sheet sheet--rows">
-      <caption class="sheet-title">Personal information</caption>
-      <tbody>
-        {% for row in profile.identity %}
-        <tr>
-          <th scope="row">{{ row.label }}</th>
-          <td>{{ row.value }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+<div class="hero">
+  <div>
+    <h1>{{ home.tagline }}</h1>
+    <p>{{ home.lead }}</p>
+    <p>{{ home.intro }}</p>
+    {% include contact-links.html %}
   </div>
 
-  <div class="sheet-wrap" tabindex="0" role="region" aria-label="Contact">
-    <table class="sheet sheet--rows">
-      <caption class="sheet-title">Contact</caption>
-      <tbody>
-        {% for row in profile.contact %}
-        <tr>
-          <th scope="row">{{ row.label }}</th>
-          <td><a href="{{ row.url }}">{{ row.text }}</a></td>
-        </tr>
+  <div class="map" role="group" aria-label="The layers around an AI model">
+    {% for ring in home.map.rings %}
+    <div class="ring ring-{{ forloop.index }}">
+      <p><strong>{{ ring.name }}</strong> <span>{{ ring.note }}</span></p>
+    {% endfor %}
+      <ul class="parts">
+        {% for part in home.map.parts %}
+        <li><strong>{{ part.name }}</strong> <span>{{ part.note }}</span></li>
         {% endfor %}
-      </tbody>
-    </table>
+      </ul>
+      <p class="core"><strong>{{ home.map.core }}</strong></p>
+    {% for ring in home.map.rings %}
+    </div>
+    {% endfor %}
+    <p class="base"><strong>{{ home.map.base.name }}</strong> <span>{{ home.map.base.note }}</span></p>
   </div>
 </div>
 
-<h2 class="section-label">Writing</h2>
+<section>
+  <h2>What I built in each layer</h2>
+  <div class="cells">
+    {% for layer in home.layers %}
+    <article class="cell">
+      <h3>{{ layer.name }}</h3>
+      <p>{{ layer.text }}</p>
+      <p class="cell-links">{% for id in layer.products %}<a href="{{ products[id].url }}">{{ products[id].name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
-<div class="sheet-wrap" tabindex="0" role="region" aria-label="Posts">
-  <table class="sheet post-table">
-    <caption class="visually-hidden">Posts, newest first</caption>
-    <thead>
-      <tr>
-        <th scope="col">Date</th>
-        <th scope="col">Title</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for post in site.posts %}
-      <tr>
-        <td>{{ post.date | date: "%Y-%m-%d" }}</td>
-        <td><a href="{{ post.url }}">{{ post.title }}</a></td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
+<section>
+  <h2>Products</h2>
+  <div class="cards">
+    {% for id in home.featured %}
+    {% assign product = products[id] %}
+    <article>
+      {% include product-image.html product=product %}
+      <h3><a href="{{ product.url }}">{{ product.name }}</a></h3>
+      <p>{{ product.line }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="more"><a href="/projects.html">See all work</a></p>
+</section>
+
+<section>
+  <h2>Teaching and talks</h2>
+  <p class="prose">{{ home.teaching }}</p>
+</section>

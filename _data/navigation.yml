@@ -1,12 +1,8 @@
-- name: Home
-  link: /
-- name: About
-  link: /about.html
-- name: "2026"
-  link: /2026.html
-- name: ninetynine.systems
-  link: /ninetynine.html
-- name: Projects
+- name: Work
   link: /projects.html
+- name: Writing
+  link: /writing.html
 - name: CV
   link: /resume.html
+- name: About
+  link: /about.html
