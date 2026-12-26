@@ -1,3 +1,89 @@
-// No page-specific styling is needed. Every page is built from the shared
-// components in _components.scss. Add rules here only when a genuine one-off
-// appears, and prefer extending a component instead.
+// Home page only.
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 36px 64px;
+  align-items: center;
+  padding-top: var(--space-6);
+
+  h1 { margin: 0 0 20px; }
+  p { max-width: 46ch; margin-bottom: var(--space-3); }
+}
+
+// ── Layer map ───────────────────────────────────────────────────────────────
+
+.map {
+  line-height: 1.35;
+
+  p { max-width: none; margin: 0; }
+  strong { display: block; font-weight: 700; }
+  span { font-size: var(--size-small); }
+}
+
+.ring {
+  padding: 14px;
+  border-radius: 14px;
+
+  > p:first-child { margin-bottom: var(--space-3); }
+}
+
+.ring-1 { background: var(--ring-1); }
+.ring-2 { background: var(--ring-2); }
+.ring-3 { background: var(--ring-3); }
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--bg); }
+  span { color: var(--muted); }
+}
+
+.map .core {
+  margin-top: 10px;
+  padding: 14px 12px;
+  border-radius: 8px;
+  background: var(--core);
+  color: var(--on-core);
+  text-align: center;
+}
+
+.map .base {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+// ── Layers and products ─────────────────────────────────────────────────────
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 32px var(--space-6);
+}
+
+.cell {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+
+  p { margin-bottom: 6px; }
+}
+
+.cell-links, .more { font-weight: 600; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 28px var(--space-5);
+
+  h3 { margin: var(--space-3) 0 2px; font-size: 1.125rem; }
+  p { margin: 0; }
+}
+
+.more { margin: var(--space-5) 0 0; }

@@ -22,7 +22,7 @@ title: About
   </p>
 </div>
 
-<h2 class="section-label">Elsewhere</h2>
+<h2>Elsewhere</h2>
 
 <div class="sheet-wrap" tabindex="0" role="region" aria-label="Profiles on other sites">
   <table class="sheet">

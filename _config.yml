@@ -1,4 +1,7 @@
-url: "https://sazid.github.io"
+title: Mohammed Sazid Al Rashid
+tagline: AI agents and the systems around them
+description: Mohammed Sazid Al Rashid builds AI agents, agent harnesses and the systems around them.
+url: "https://sazid.com.bd"
 # Design specs and implementation plans are repository documentation, not site
 # pages. They also contain Liquid template snippets in code fences, which Jekyll
 # would otherwise try to execute.
