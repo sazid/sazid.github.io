@@ -1,0 +1,3 @@
+{%- comment -%} One box of the drawing. Parameters: id (a layer in map.yml), class. {%- endcomment -%}
+{%- assign box = site.data.map.layers | where: "id", include.id | first -%}
+<a class="{{ include.class }}" href="/map.html#{{ box.id }}" data-zoom="{{ box.id }}"><strong>{{ box.name }}</strong>{% if box.note %} <span>{{ box.note }}</span>{% endif %}</a>

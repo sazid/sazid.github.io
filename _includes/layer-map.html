@@ -1,0 +1,56 @@
+{%- comment -%}
+The drawing on the home page, then one hidden view for each layer and topic.
+Without JavaScript the boxes are normal links to map.html. With it,
+assets/js/layer-map.js shows one view at a time in place of the drawing.
+Views are written here, not in JavaScript, so the page source has the full text.
+{%- endcomment -%}
+<div class="zoom" id="layer-map">
+  <div class="view map" data-view="" role="group" aria-label="The layers around an AI model">
+    <div class="ring ring-1" data-shape="people">
+      {% include map-box.html id="people" class="ring-name" %}
+      <div class="ring ring-2" data-shape="orchestration">
+        {% include map-box.html id="orchestration" class="ring-name" %}
+        <div class="ring ring-3" data-shape="harness">
+          {% include map-box.html id="harness" class="ring-name" %}
+          <div class="parts">
+            {% include map-box.html id="context" class="part" %}
+            {% include map-box.html id="memory" class="part" %}
+            {% include map-box.html id="skills" class="part" %}
+            {% include map-box.html id="mcp" class="part" %}
+          </div>
+          {% include map-box.html id="model" class="core" %}
+        </div>
+      </div>
+    </div>
+    {% include map-box.html id="reliability" class="base" %}
+    {% include map-box.html id="systems" class="base" %}
+  </div>
+  {% for layer in site.data.map.layers %}
+  <section class="view layer layer-{{ layer.id }}" data-view="{{ layer.id }}" aria-label="{{ layer.name }}" hidden>
+    <a class="zoom-out" href="#map">Back to the map</a>
+    <h2 tabindex="-1">{{ layer.name }}</h2>
+    <p>{{ layer.text }}</p>
+    <ul class="topics">
+      {% for topic in layer.topics %}
+      <li><a href="/map.html#{{ layer.id }}-{{ topic.id }}" data-zoom="{{ layer.id }}-{{ topic.id }}"><strong>{{ topic.title }}</strong> <span>{{ topic.method }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% for topic in layer.topics %}
+  {% assign next = layer.topics[forloop.index] %}
+  {% assign previous = nil %}
+  {% unless forloop.first %}{% assign before = forloop.index0 | minus: 1 %}{% assign previous = layer.topics[before] %}{% endunless %}
+  <section class="view layer layer-{{ layer.id }}" data-view="{{ layer.id }}-{{ topic.id }}" data-parent="{{ layer.id }}" aria-label="{{ topic.title }}" hidden>
+    <a class="zoom-out" href="#{{ layer.id }}">Back to {{ layer.name }}</a>
+    <div class="sheet-card">
+      <h2 tabindex="-1">{{ topic.title }}</h2>
+      {% include topic-facts.html topic=topic %}
+      <nav class="steps" aria-label="More topics in {{ layer.name }}">
+        {% if previous %}<a class="previous" href="#{{ layer.id }}-{{ previous.id }}"><span>Previous</span> {{ previous.title }}</a>{% endif %}
+        {% if next %}<a class="next" href="#{{ layer.id }}-{{ next.id }}"><span>Next</span> {{ next.title }}</a>{% endif %}
+      </nav>
+    </div>
+  </section>
+  {% endfor %}
+  {% endfor %}
+</div>

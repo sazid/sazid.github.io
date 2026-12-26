@@ -2,51 +2,7 @@ tagline: I build what goes around the AI model.
 lead: A model alone is not a product. It needs context, memory, tools, tests and people who stay in control. That is my work.
 intro: I'm Sazid, Technical Lead at Automation Solutionz, in Dhaka, Bangladesh. I lead a team of 10 and build my own AI products.
 
-# The drawing at the top of the home page. `rings` go from the outside in and
-# must stay at three: each one has its own shade in _tokens.scss.
-map:
-  rings:
-    - name: People
-      note: Approve risky steps, verify results
-    - name: Orchestration
-      note: Many agents, one queue
-    - name: Harness
-      note: The loop, tools and guards
-  parts:
-    - name: Context
-      note: What it sees
-    - name: Memory
-      note: What it keeps
-    - name: Skills
-      note: What it knows
-    - name: MCP
-      note: What it can use
-  core: AI model
-  base:
-    name: Systems engineering
-    note: Queues, storage, servers and deployment
-
-# `products` are keys in products.yml.
-layers:
-  - name: People
-    text: Risky actions wait until a person approves them. A test counts as covered only after a person verifies it.
-    products: [gatekeeper, zeuz_test_studio]
-  - name: Orchestration
-    text: A cloud service runs Claude Code, Codex and OpenCode, with a queue and a separate Git worktree for each job.
-    products: [zeuz, workboard]
-  - name: Harness
-    text: "Two agents built from scratch: one for coding in the terminal, one as an assistant on Android."
-    products: [bitcode, orvia]
-  - name: Context and memory
-    text: Long conversations are shortened to fit the model. Memory stays in plain text notes.
-    products: [bitcode, orvia]
-  - name: Skills and MCP
-    text: Skill files teach an agent a new job. MCP lets it use approvals and shared tasks.
-    products: [uslides, gatekeeper]
-  - name: Systems engineering
-    text: A queue-based design cut CPU use by 93%. I also wrote a Redis-compatible server in Rust.
-    products: [zeuz, redis]
-
+# Keys in products.yml. The layer map has its own file, map.yml.
 featured: [zeuz_test_studio, bitcode, gatekeeper, uslides]
 
 teaching: "I taught a bootcamp on AI-assisted engineering: how models and agents work, context, MCP and skills. In 2026 I also spoke about agentic QA engineering and AI security."

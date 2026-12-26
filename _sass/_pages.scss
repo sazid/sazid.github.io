@@ -12,39 +12,56 @@
 }
 
 // ── Layer map ───────────────────────────────────────────────────────────────
+// Every view sits in the same grid cell. The drawing keeps its space while a
+// layer is open, so opening one does not move the page.
 
-.map {
+.zoom {
+  position: relative;
+  display: grid;
+  -webkit-tap-highlight-color: transparent;   // the press effect replaces the grey flash
+  scroll-margin-top: var(--space-3);
   line-height: 1.35;
 
   p { max-width: none; margin: 0; }
   strong { display: block; font-weight: 700; }
   span { font-size: var(--size-small); }
+
+  a { display: block; overflow-wrap: break-word; }
+
+  // Whole pixels, so text does not shift when a view starts or stops moving.
+  // In quotes because the old Sass here has its own round().
+  a, strong, span, p { line-height: #{"round(1.35em, 1px)"}; }
+  a[data-zoom] { text-decoration: none; }
+  a[data-zoom]:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 }
 
-.ring {
-  padding: 14px;
-  border-radius: 14px;
+// `will-change` keeps the open view on its own layer, so nothing is redrawn or
+// moved by part of a pixel when a move starts or stops. Closed views have no layer.
+.view { grid-area: 1 / 1; min-width: 0; will-change: transform; }
+.view[hidden], .is-open > .map { visibility: hidden; }
+.view[hidden] { display: none; }
 
-  > p:first-child { margin-bottom: var(--space-3); }
-}
-
+.ring { padding: 14px; border-radius: 14px; }
 .ring-1 { background: var(--ring-1); }
 .ring-2 { background: var(--ring-2); }
 .ring-3 { background: var(--ring-3); }
+.ring-name { margin-bottom: var(--space-3); border-radius: 4px; }
 
 .parts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+}
 
-  li { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--bg); }
+.part, .topics a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+
   span { color: var(--muted); }
 }
 
-.map .core {
+.core {
   margin-top: 10px;
   padding: 14px 12px;
   border-radius: 8px;
@@ -53,11 +70,127 @@
   text-align: center;
 }
 
-.map .base {
+.base {
   margin-top: 10px;
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 14px;
+  background: var(--bg);
+}
+
+.map-hint { margin-top: var(--space-3); font-size: var(--size-small); }
+.needs-js { display: none; }
+.has-zoom .needs-js { display: inline; }
+
+.layer {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 14px 14px;
+  border-radius: 14px;
+  background: var(--ring-1);
+
+  h2 { margin: 0 0 6px; font-size: 1.625rem; }
+  h2:focus { outline: none; }   // focus moves here for screen readers, it is not a control
+}
+
+.layer-orchestration { background: var(--ring-2); }
+.layer-harness { background: var(--ring-3); }
+
+.zoom .zoom-out {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.topics {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li { margin: 0; }
+  li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  a { height: 100%; padding: 14px; }
+  strong { margin-bottom: 2px; }
+}
+
+.sheet-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--bg);
+  line-height: 1.5;
+
+  .facts a { display: inline; }
+}
+
+.steps {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-4);
+  font-weight: 600;
+  line-height: 1.3;
+
+  a { flex: 0 1 50%; padding: 8px 0; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  span { display: block; color: var(--muted); font-weight: 400; }
+  .next { margin-left: auto; text-align: right; }
+}
+
+.facts {
+  margin: 0;
+
+  dt { color: var(--muted); font-size: var(--size-small); font-weight: 600; }
+  dd { margin: 0 0 var(--space-3); }
+  dd:last-child { margin-bottom: 0; }
+}
+
+.topic {
+  margin-top: var(--space-5);
+  scroll-margin-top: var(--space-4);
+
+  h3 { margin-bottom: var(--space-2); }
+}
+
+// ── Movement ────────────────────────────────────────────────────────────────
+// layer-map.js moves the views with `transform` and `opacity` only, which the
+// graphics chip can do without a new layout or paint for each frame. While
+// something moves, both views are on screen and `.paper` is the background of the
+// box that grows, so the views themselves must be clear.
+
+.is-moving {
+  overflow: clip;
+  border-radius: 14px;
+  background: var(--moving-under, transparent);
+
+  .view { z-index: 3; pointer-events: none; }
+  .view.is-outer { z-index: 1; }
+  .is-clear, .is-clear > .sheet-card { background: none; }
+  .is-sliding, .is-sliding > .sheet-card { background: none; }
+}
+
+.is-moving > .map.is-outer { visibility: visible; }
+
+.paper {
+  position: absolute;
+  z-index: 2;
+  border-radius: 14px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .part, .core, .base, .topics a, .steps a { transition: transform 160ms ease-out; }
+  .part:active, .core:active, .base:active, .topics a:active, .steps a:active { transform: scale(0.98); }
 }
 
 // ── Layers and products ─────────────────────────────────────────────────────
@@ -75,7 +208,7 @@
   p { margin-bottom: 6px; }
 }
 
-.cell-links, .more { font-weight: 600; }
+.more { font-weight: 600; }
 
 .cards {
   display: grid;

@@ -1,0 +1,32 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign products = site.data.products -%}
+# {{ site.data.profile.name }}
+
+> {{ site.data.home.tagline }} {{ site.data.home.lead }}
+
+{{ site.data.home.intro }}
+
+## Pages
+
+- [Work]({{ "/projects.html" | absolute_url }}): all projects
+- [2026]({{ "/2026.html" | absolute_url }}): a year of building with AI
+- [CV]({{ "/resume.html" | absolute_url }})
+- [Writing]({{ "/writing.html" | absolute_url }}): all posts
+- [Layer map]({{ "/map.html" | absolute_url }}): the web page of the text below
+- [profile.json]({{ "/profile.json" | absolute_url }}): the same facts as data, with a fixed ID for each topic
+
+{% for layer in site.data.map.layers %}## {{ layer.name }}
+
+{{ layer.text }}
+
+{% for topic in layer.topics %}### {{ topic.title }}
+
+- Problem: {{ topic.problem }}
+- What I built: {{ topic.built }}
+- Method: {{ topic.method }}
+- Used in: {% for id in topic.products %}[{{ products[id].name }}]({{ products[id].url | absolute_url }}){% unless forloop.last %}, {% endunless %}{% endfor %}
+
+{% endfor %}{% endfor %}
