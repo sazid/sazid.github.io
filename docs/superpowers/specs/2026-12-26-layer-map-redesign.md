@@ -14,7 +14,7 @@ something that was built.
 | What | Limit |
 |---|---|
 | JavaScript | Home page only, for the zoom: under 10 KB, no library. Everything works without it |
-| Requests to other sites | None on the home page. Project pictures on the Work page load only when opened |
+| Requests to other sites | None on the home page. On the Work page, only diagrams and recordings do, and only when opened |
 | Home page size | Under 200 KB with all pictures |
 | Fonts | One 34 KB file for text. JetBrains Mono loads only where there is code |
 | Text contrast | 4.5:1 or better, light and dark |
@@ -38,7 +38,10 @@ that a data file already has.
 | `_data/profile.yml` | Name, role, contact | `profile.json` |
 
 A project with "2026" in `period` is shown in full on the Work page. The others
-show a summary, and the rest opens with "More".
+show a summary, and the rest opens with "More". Screenshots are always shown.
+
+To add one, save a WebP under 60 KB in `assets/images/work/`, then add a
+`screenshot` with its size and `alt` text to the project's `showcase`.
 
 ## Zoom
 
