@@ -16,7 +16,9 @@
 // layer is open, so opening one does not move the page.
 
 .zoom {
+  position: relative;
   display: grid;
+  -webkit-tap-highlight-color: transparent;   // the press effect replaces the grey flash
   scroll-margin-top: var(--space-3);
   line-height: 1.35;
 
@@ -25,11 +27,17 @@
   span { font-size: var(--size-small); }
 
   a { display: block; overflow-wrap: break-word; }
+
+  // Whole pixels, so text does not shift when a view starts or stops moving.
+  // In quotes because the old Sass here has its own round().
+  a, strong, span, p { line-height: #{"round(1.35em, 1px)"}; }
   a[data-zoom] { text-decoration: none; }
   a[data-zoom]:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 }
 
-.view { grid-area: 1 / 1; min-width: 0; }
+// `will-change` keeps the open view on its own layer, so nothing is redrawn or
+// moved by part of a pixel when a move starts or stops. Closed views have no layer.
+.view { grid-area: 1 / 1; min-width: 0; will-change: transform; }
 .view[hidden], .is-open > .map { visibility: hidden; }
 .view[hidden] { display: none; }
 
@@ -120,9 +128,22 @@
   background: var(--bg);
   line-height: 1.5;
 
-  .next { margin-top: auto; padding-top: var(--space-4); font-weight: 600; }
-  .next a { padding: 10px 0; }
   .facts a { display: inline; }
+}
+
+.steps {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-4);
+  font-weight: 600;
+  line-height: 1.3;
+
+  a { flex: 0 1 50%; padding: 8px 0; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  span { display: block; color: var(--muted); font-weight: 400; }
+  .next { margin-left: auto; text-align: right; }
 }
 
 .facts {
@@ -140,36 +161,37 @@
   h3 { margin-bottom: var(--space-2); }
 }
 
-// ── Zoom ────────────────────────────────────────────────────────────────────
-// layer-map.js names two parts for the browser's view transitions: `map-focus`
-// is the box that grows into a view, and `map-scene` is what surrounds it. The
-// script does not start a transition for people who ask for less motion.
+// ── Movement ────────────────────────────────────────────────────────────────
+// layer-map.js moves the views with `transform` and `opacity` only, which the
+// graphics chip can do without a new layout or paint for each frame. While
+// something moves, both views are on screen and `.paper` is the background of the
+// box that grows, so the views themselves must be clear.
 
-:root { view-transition-name: none; }
-::view-transition { pointer-events: none; }
-::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
-::view-transition-group(map-focus) { z-index: 1; overflow: clip; border-radius: 14px; }
-::view-transition-group(map-scene) { overflow: clip; border-radius: 14px; }
-::view-transition-old(*), ::view-transition-new(*) { animation-duration: 420ms; }
+.is-moving {
+  overflow: clip;
+  border-radius: 14px;
+  background: var(--moving-under, transparent);
 
-// The growing box stays solid and changes from the first colour to the second.
-::view-transition-image-pair(map-focus) { animation: map-paper 420ms ease-out both; }
-
-// The old text leaves early, so two texts are never readable on top of each other.
-::view-transition-old(map-focus) { animation: map-fade-out 130ms ease-out both; }
-::view-transition-new(map-focus) { animation: map-fade-in 260ms 120ms ease-out both; }
-
-::view-transition-old(map-scene), ::view-transition-new(map-scene) {
-  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+  .view { z-index: 3; pointer-events: none; }
+  .view.is-outer { z-index: 1; }
+  .is-clear, .is-clear > .sheet-card { background: none; }
+  .is-sliding, .is-sliding > .sheet-card { background: none; }
 }
 
-[data-zoom="in"]::view-transition-old(map-scene) { animation: map-fly-past 420ms cubic-bezier(0.3, 0, 0.1, 1) both; }
-[data-zoom="out"]::view-transition-new(map-scene) { animation: map-fly-past 420ms cubic-bezier(0.3, 0, 0.1, 1) reverse both; }
+.is-moving > .map.is-outer { visibility: visible; }
 
-@keyframes map-paper { from { background: var(--zoom-from); } to { background: var(--zoom-to); } }
-@keyframes map-fade-out { to { opacity: 0; } }
-@keyframes map-fade-in { from { opacity: 0; } }
-@keyframes map-fly-past { to { opacity: 0; transform: scale(var(--zoom-by, 1.5)); } }
+.paper {
+  position: absolute;
+  z-index: 2;
+  border-radius: 14px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .part, .core, .base, .topics a, .steps a { transition: transform 160ms ease-out; }
+  .part:active, .core:active, .base:active, .topics a:active, .steps a:active { transform: scale(0.98); }
+}
 
 // ── Layers and products ─────────────────────────────────────────────────────
 

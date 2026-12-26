@@ -30,8 +30,8 @@ test('going to the parent always reaches the drawing within two steps', () => {
   for (const view of views) assert.ok(depth(view, parents) <= 2);
 });
 
-test('every move is a zoom, a side step or nothing, and its box is in the outer view', () => {
-  const opposite = { in: 'out', out: 'in', across: 'across' };
+test('every move is a zoom, a slide or nothing, and its box is in the outer view', () => {
+  const opposite = { in: 'out', out: 'in', next: 'previous', previous: 'next' };
   for (const from of views) for (const to of views) {
     const kind = move(from, to, parents);
     if (from === to) { assert.equal(kind, null); continue; }

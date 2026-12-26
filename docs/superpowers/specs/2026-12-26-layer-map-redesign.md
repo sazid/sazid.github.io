@@ -49,8 +49,10 @@ So a link, Back, reload and a script all do the same thing.
 - `assets/js/layer-map-state.js` decides which view is open and which way the zoom
   goes. It does not touch the page. `node --test tests/*.test.mjs` checks every
   view and every move between two views.
-- `assets/js/layer-map.js` shows the view and starts the browser's view transition.
-- There is no motion if the browser is old or the person asks for less motion.
+- `assets/js/layer-map.js` shows the view and moves it. A zoom lasts 460 ms, and Previous or Next slides for 380 ms.
+- A move changes only `transform` and `opacity`. The browser does no layout and no painting in the middle of a move.
+- Going back in the middle of a zoom turns it around from where it is.
+- There is no motion if the person asks for less motion.
 - Without JavaScript each box is a link to the same topic on `/map.html`.
 
 ## For AI agents

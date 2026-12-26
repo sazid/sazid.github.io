@@ -19,11 +19,13 @@ export function depth(view, parents) {
   return steps;
 }
 
-/** "in" and "out" for a zoom, "across" between neighbours, null for no change. */
+/** "in" and "out" for a zoom, "next" and "previous" for a slide, null for no change. */
 export function move(from, to, parents) {
   if (from === to) return null;
   const change = depth(to, parents) - depth(from, parents);
-  return change > 0 ? 'in' : change < 0 ? 'out' : 'across';
+  if (change !== 0) return change > 0 ? 'in' : 'out';
+  const order = [...parents.keys()];
+  return order.indexOf(to) > order.indexOf(from) ? 'next' : 'previous';
 }
 
 /** The box that a zoom starts from or ends on: the inner view, seen from the outer one. */

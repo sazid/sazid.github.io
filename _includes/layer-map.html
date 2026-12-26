@@ -38,12 +38,17 @@ Views are written here, not in JavaScript, so the page source has the full text.
   </section>
   {% for topic in layer.topics %}
   {% assign next = layer.topics[forloop.index] %}
+  {% assign previous = nil %}
+  {% unless forloop.first %}{% assign before = forloop.index0 | minus: 1 %}{% assign previous = layer.topics[before] %}{% endunless %}
   <section class="view layer layer-{{ layer.id }}" data-view="{{ layer.id }}-{{ topic.id }}" data-parent="{{ layer.id }}" aria-label="{{ topic.title }}" hidden>
     <a class="zoom-out" href="#{{ layer.id }}">Back to {{ layer.name }}</a>
     <div class="sheet-card">
       <h2 tabindex="-1">{{ topic.title }}</h2>
       {% include topic-facts.html topic=topic %}
-      {% if next %}<p class="next"><a href="#{{ layer.id }}-{{ next.id }}">Next: {{ next.title }}</a></p>{% endif %}
+      <nav class="steps" aria-label="More topics in {{ layer.name }}">
+        {% if previous %}<a class="previous" href="#{{ layer.id }}-{{ previous.id }}"><span>Previous</span> {{ previous.title }}</a>{% endif %}
+        {% if next %}<a class="next" href="#{{ layer.id }}-{{ next.id }}"><span>Next</span> {{ next.title }}</a>{% endif %}
+      </nav>
     </div>
   </section>
   {% endfor %}
