@@ -4,4 +4,7 @@
   <dt>What I built</dt><dd>{{ include.topic.built }}</dd>
   <dt>Method</dt><dd>{{ include.topic.method }}</dd>
   <dt>Used in</dt><dd>{% for id in include.topic.products %}<a href="{{ site.data.products[id].url }}">{{ site.data.products[id].name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+  {%- if include.topic.read %}
+  <dt>Read more</dt><dd><a href="{{ include.topic.read.url }}">{{ include.topic.read.title }}</a></dd>
+  {%- endif %}
 </dl>

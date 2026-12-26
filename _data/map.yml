@@ -4,6 +4,7 @@
 # `id` is part of a public web address (/map.html#memory-notes), so never change
 # one after it is published. `products` are keys in products.yml. The order here is
 # the reading order. The drawing in _includes/layer-map.html places layers by `id`.
+# `read` is optional: a post on this site with more detail (title and url).
 # Write only what is already built, not plans.
 layers:
 
@@ -285,13 +286,26 @@ layers:
   - id: systems
     name: Systems engineering
     note: "Queues, storage, servers and deployment"
-    text: "A queue-based design cut CPU use by 93%. I also wrote a Redis-compatible server in Rust."
+    text: "I built the engine that deploys more than 4,000 tests a day for one client. I also wrote a Redis-compatible server in Rust."
     topics:
       - id: queues
-        title: "Cut CPU use by 93%"
-        problem: "The old design used too much CPU."
-        built: "I moved the work to a queue-based design."
-        method: "Queue-based processing"
+        title: "Run 4,000+ tests a day"
+        problem: "The server froze when a client deployed over 500 tests at once."
+        built: "On my own, I built a new deploy engine in Go. Requests wait in a queue for background workers. CPU use fell by 93%."
+        method: "Redis queue, background workers"
+        products: [zeuz]
+        read: { title: "Post with animated diagram", url: /2023/09/18/zeuz-test-deploy-architecture.html }
+      - id: run-ids
+        title: "Give every run its own ID"
+        problem: "People, schedules and CI/CD can all start runs in the same second, but the IDs are made from the time."
+        built: "A lock shared through Redis lets only one request make an ID at a time, so two runs never get the same one."
+        method: "Distributed lock"
+        products: [zeuz]
+      - id: machine-queues
+        title: "Send tests to the right machine"
+        problem: "Each test machine can have a different set of tests to run."
+        built: "Each machine has its own queue and asks for its tests when it connects. Old queues are removed after 3 days."
+        method: "One queue per machine, with expiry"
         products: [zeuz]
       - id: storage
         title: "Store chats safely"
